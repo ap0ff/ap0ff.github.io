@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ap0f — الموقع الرسمي</title>
+  <meta name="description" content="الموقع الشخصي ومشاريع ap0f — تطوير ويب، برمجة، وحلول تقنية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="ap0f home">
+        <span class="brand-mark">a0</span>
+        <span class="brand-name">ap0f</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about" data-i18n="nav_about">نبذة عني</a>
+        <a href="#projects" data-i18n="nav_projects">المشاريع</a>
+        <a href="#contact" data-i18n="nav_contact">تواصل</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">EN</button>
+        <button type="button" class="menu-btn" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="status-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span data-i18n="hero_status">متاح للمشاريع والأفكار الجديدة</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span data-i18n="hero_hi">أهلاً، أنا</span>
+        <span class="accent">ap0f</span>
+      </h1>
+
+      <p class="hero-subtitle" data-i18n="hero_desc">
+        أصمم وأبني مواقع وأدوات ويب سريعة وعصرية، مع اهتمام بالتفاصيل وتجربة المستخدم النظيفة.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary" data-i18n="hero_btn_projects">استعرض المشاريع</a>
+        <a href="#contact" class="btn btn-ghost" data-i18n="hero_btn_contact">تواصل معي</a>
+      </div>
+
+      <div class="terminal-card" role="region" aria-label="Quick profile info">
+        <div class="terminal-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="terminal-label">ap0f.profile</span>
+        </div>
+        <div class="terminal-body" dir="ltr">
+          <p><span class="t-key">handle:</span> <span class="t-val">"ap0f"</span></p>
+          <p><span class="t-key">github:</span> <a class="t-link" href="https://github.com/ap0ff" target="_blank" rel="noopener noreferrer">github.com/ap0ff</a></p>
+          <p><span class="t-key">focus:</span> <span class="t-val">["Web", "Automation", "Python", "UI"]</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <div class="section-head">
+        <h2 data-i18n="about_title">ما أعمل عليه</h2>
+        <p data-i18n="about_sub">مسارات تقنية أساسية أركز عليها في مشاريعي.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-icon">01</div>
+          <h3 data-i18n="skill1_title">تطوير الواجهات</h3>
+          <p data-i18n="skill1_desc">بناء صفحات سريعة ومتجاوبة مع كل الشاشات بتصميم حديث وأداء عالٍ.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">02</div>
+          <h3 data-i18n="skill2_title">الأتمتة والسكربتات</h3>
+          <p data-i18n="skill2_desc">تطوير أدوات Python وسكربتات ذكية تختصر الوقت وتنجز المهام المتكررة.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">03</div>
+          <h3 data-i18n="skill3_title">إطلاق المشاريع</h3>
+          <p data-i18n="skill3_desc">إعداد الاستضافة، الدومينات، والنشر التلقائي عبر GitHub بأبسط وأسرع شكل.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="section container">
+      <div class="section-head">
+        <h2 data-i18n="projects_title">المشاريع</h2>
+        <p data-i18n="projects_sub">نماذج جاهزة للتعديل — استبدلها بمشاريعك الحقيقية في أي وقت.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card project-card">
+          <div class="project-top">
+            <span class="tag">Web</span>
+            <a href="https://github.com/ap0ff" target="_blank" rel="noopener noreferrer" class="ext-link" aria-label="View on GitHub">↗</a>
+          </div>
+          <h3 data-i18n="proj1_title">الموقع الشخصي (ap0f)</h3>
+          <p data-i18n="proj1_desc">موقع تعريفي سريع ثنائي اللغة مبني بـ HTML و CSS و JavaScript بدون مكتبات ثقيلة.</p>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-top">
+            <span class="tag">Python</span>
+            <a href="https://github.com/ap0ff" target="_blank" rel="noopener noreferrer" class="ext-link" aria-label="View on GitHub">↗</a>
+          </div>
+          <h3 data-i18n="proj2_title">أداة أتمتة</h3>
+          <p data-i18n="proj2_desc">مساحة لعرض أحد مشاريعك البرمجية في بايثون أو الأدوات التي تطورها.</p>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-top">
+            <span class="tag">API / UI</span>
+            <a href="https://github.com/ap0ff" target="_blank" rel="noopener noreferrer" class="ext-link" aria-label="View on GitHub">↗</a>
+          </div>
+          <h3 data-i18n="proj3_title">مشروع قادم</h3>
+          <p data-i18n="proj3_desc">بطاقة جاهزة لإضافة مشروعك القادم مع رابط مباشر للكود أو المعاينة.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section container">
+      <div class="contact-box">
+        <div>
+          <h2 data-i18n="contact_title">تواصل وروابط</h2>
+          <p data-i18n="contact_desc">تواصل معي أو تابع مشاريعي عبر الروابط التالية.</p>
+        </div>
+
+        <div class="contact-actions">
+          <a href="https://github.com/ap0ff" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            GitHub (@ap0ff)
+          </a>
+          <button type="button" class="btn btn-ghost" id="copyDomainBtn" data-i18n="copy_link">
+            نسخ رابط الموقع
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>© <span id="year"></span> <strong>ap0f</strong> — <span data-i18n="footer_note">مبني بـ HTML / CSS / JS</span></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
