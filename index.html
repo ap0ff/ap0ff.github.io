@@ -1,165 +1,440 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ap0f — الموقع الرسمي</title>
-  <meta name="description" content="الموقع الشخصي ومشاريع ap0f — تطوير ويب، برمجة، وحلول تقنية." />
+  <title>AP0F — ap0f.qd.je</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=MedievalSharp&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow" aria-hidden="true"></div>
-
+<body id="top">
+  <!-- Sticky Header -->
   <header class="site-header">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="ap0f home">
-        <span class="brand-mark">a0</span>
-        <span class="brand-name">ap0f</span>
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <span class="crest" aria-hidden="true">A</span>
+        <span class="brand-name">AP0F</span>
       </a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#about" data-i18n="nav_about">نبذة عني</a>
-        <a href="#projects" data-i18n="nav_projects">المشاريع</a>
-        <a href="#contact" data-i18n="nav_contact">تواصل</a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#overview" class="win-btn nav-btn"><span class="px-dot"></span>Overview</a>
+        <a href="#focus" class="win-btn nav-btn"><span class="px-dot"></span>Focus</a>
+        <a href="#projects" class="win-btn nav-btn"><span class="px-dot"></span>Projects</a>
+        <a href="#links" class="win-btn nav-btn"><span class="px-dot"></span>Links</a>
       </nav>
 
-      <div class="nav-actions">
-        <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">EN</button>
-        <button type="button" class="menu-btn" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
-          <span></span><span></span><span></span>
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button type="button" class="win-btn theme-btn" data-theme="light" title="Light theme">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          Light
+        </button>
+        <button type="button" class="win-btn theme-btn active" data-theme="dark" title="Dark theme">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          Dark
         </button>
       </div>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero container">
-      <div class="status-pill">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <span data-i18n="hero_status">متاح للمشاريع والأفكار الجديدة</span>
-      </div>
+  <!-- Ornamental Scrollwork Divider -->
+  <div class="ornament-divider" aria-hidden="true">
+    <svg viewBox="0 0 420 26" width="320" height="20">
+      <line x1="10" y1="13" x2="170" y2="13" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" />
+      <path d="M180 13 C190 4, 200 4, 210 13 C220 22, 230 22, 240 13" fill="none" stroke="var(--ow-gold)" stroke-width="1.5" />
+      <polygon points="210,7 215,13 210,19 205,13" fill="var(--ow-gold)" />
+      <line x1="250" y1="13" x2="410" y2="13" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" />
+    </svg>
+  </div>
 
-      <h1 class="hero-title">
-        <span data-i18n="hero_hi">أهلاً، أنا</span>
-        <span class="accent">ap0f</span>
-      </h1>
-
-      <p class="hero-subtitle" data-i18n="hero_desc">
-        أصمم وأبني مواقع وأدوات ويب سريعة وعصرية، مع اهتمام بالتفاصيل وتجربة المستخدم النظيفة.
-      </p>
-
-      <div class="hero-cta">
-        <a href="#projects" class="btn btn-primary" data-i18n="hero_btn_projects">استعرض المشاريع</a>
-        <a href="#contact" class="btn btn-ghost" data-i18n="hero_btn_contact">تواصل معي</a>
-      </div>
-
-      <div class="terminal-card" role="region" aria-label="Quick profile info">
-        <div class="terminal-bar">
-          <span class="dot red"></span>
-          <span class="dot yellow"></span>
-          <span class="dot green"></span>
-          <span class="terminal-label">ap0f.profile</span>
-        </div>
-        <div class="terminal-body" dir="ltr">
-          <p><span class="t-key">handle:</span> <span class="t-val">"ap0f"</span></p>
-          <p><span class="t-key">github:</span> <a class="t-link" href="https://github.com/ap0ff" target="_blank" rel="noopener noreferrer">github.com/ap0ff</a></p>
-          <p><span class="t-key">focus:</span> <span class="t-val">["Web", "Automation", "Python", "UI"]</span></p>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="section container">
-      <div class="section-head">
-        <h2 data-i18n="about_title">ما أعمل عليه</h2>
-        <p data-i18n="about_sub">مسارات تقنية أساسية أركز عليها في مشاريعي.</p>
-      </div>
-
-      <div class="grid-3">
-        <article class="card">
-          <div class="card-icon">01</div>
-          <h3 data-i18n="skill1_title">تطوير الواجهات</h3>
-          <p data-i18n="skill1_desc">بناء صفحات سريعة ومتجاوبة مع كل الشاشات بتصميم حديث وأداء عالٍ.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-icon">02</div>
-          <h3 data-i18n="skill2_title">الأتمتة والسكربتات</h3>
-          <p data-i18n="skill2_desc">تطوير أدوات Python وسكربتات ذكية تختصر الوقت وتنجز المهام المتكررة.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-icon">03</div>
-          <h3 data-i18n="skill3_title">إطلاق المشاريع</h3>
-          <p data-i18n="skill3_desc">إعداد الاستضافة، الدومينات، والنشر التلقائي عبر GitHub بأبسط وأسرع شكل.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="projects" class="section container">
-      <div class="section-head">
-        <h2 data-i18n="projects_title">المشاريع</h2>
-        <p data-i18n="projects_sub">نماذج جاهزة للتعديل — استبدلها بمشاريعك الحقيقية في أي وقت.</p>
-      </div>
-
-      <div class="grid-3">
-        <article class="card project-card">
-          <div class="project-top">
-            <span class="tag">Web</span>
-            <a href="https://github.com/ap0ff" target="_blank" rel="noopener noreferrer" class="ext-link" aria-label="View on GitHub">↗</a>
-          </div>
-          <h3 data-i18n="proj1_title">الموقع الشخصي (ap0f)</h3>
-          <p data-i18n="proj1_desc">موقع تعريفي سريع ثنائي اللغة مبني بـ HTML و CSS و JavaScript بدون مكتبات ثقيلة.</p>
-        </article>
-
-        <article class="card project-card">
-          <div class="project-top">
-            <span class="tag">Python</span>
-            <a href="https://github.com/ap0ff" target="_blank" rel="noopener noreferrer" class="ext-link" aria-label="View on GitHub">↗</a>
-          </div>
-          <h3 data-i18n="proj2_title">أداة أتمتة</h3>
-          <p data-i18n="proj2_desc">مساحة لعرض أحد مشاريعك البرمجية في بايثون أو الأدوات التي تطورها.</p>
-        </article>
-
-        <article class="card project-card">
-          <div class="project-top">
-            <span class="tag">API / UI</span>
-            <a href="https://github.com/ap0ff" target="_blank" rel="noopener noreferrer" class="ext-link" aria-label="View on GitHub">↗</a>
-          </div>
-          <h3 data-i18n="proj3_title">مشروع قادم</h3>
-          <p data-i18n="proj3_desc">بطاقة جاهزة لإضافة مشروعك القادم مع رابط مباشر للكود أو المعاينة.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact" class="section container">
-      <div class="contact-box">
-        <div>
-          <h2 data-i18n="contact_title">تواصل وروابط</h2>
-          <p data-i18n="contact_desc">تواصل معي أو تابع مشاريعي عبر الروابط التالية.</p>
+  <!-- Two-Column Layout -->
+  <div class="page-wrap layout-2col-right">
+    <!-- Left Main Column -->
+    <main class="main-col">
+      <!-- Overview / Hero -->
+      <section id="overview" class="section">
+        <h1 class="hero-title">AP0F</h1>
+        <p class="hero-subtitle">Software Development · Security · Digital Projects</p>
+        <div class="breadcrumb-line">
+          <span>AP0F</span> · <span>[overview]</span> · <span>ap0f.qd.je</span> · <span>Template Preview</span>
         </div>
 
-        <div class="contact-actions">
-          <a href="https://github.com/ap0ff" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            GitHub (@ap0ff)
+        <div class="inset-box intro-card">
+          <figure class="float-emblem">
+            <div class="emblem-frame">
+              <svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true">
+                <rect x="6" y="6" width="52" height="52" fill="none" stroke="var(--ow-gold)" stroke-width="2" />
+                <polygon points="32,12 50,32 32,52 14,32" fill="none" stroke="var(--ow-gold-soft)" stroke-width="1.5" />
+                <text x="32" y="38" text-anchor="middle" fill="var(--ow-gold)" font-family="MedievalSharp, serif" font-size="22">A</text>
+              </svg>
+            </div>
+            <figcaption>digital archive</figcaption>
+          </figure>
+          <p>
+            Welcome to <strong>ap0f.qd.je</strong>. This is your experimental template inspired by the classic
+            <em>Old Web / Win9x Gold Manuscript</em> style. All titles, descriptions, projects, and links below
+            are placeholders ready to be customized with your own content.
+          </p>
+          <p>
+            Tell me what text, sections, links, or images you want to put here and I will update and publish them
+            directly to your domain.
+          </p>
+        </div>
+
+        <!-- Dossier Info Box -->
+        <div class="dossier-box">
+          <span class="dossier-tab">AP0F.INFO</span>
+          <dl class="dossier-list">
+            <div class="dossier-row">
+              <dt>Name</dt>
+              <dd>AP0F <span class="muted">(Placeholder)</span></dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Domain</dt>
+              <dd><span class="mono">ap0f.qd.je</span></dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Primary Focus</dt>
+              <dd>Web Apps · Automation · Security</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Languages</dt>
+              <dd class="chips-wrap">
+                <span class="lang-chip"><i class="dot" style="background:#f34b7d"></i>C++</span>
+                <span class="lang-chip"><i class="dot" style="background:#3572A5"></i>Python</span>
+                <span class="lang-chip"><i class="dot" style="background:#f1e05a"></i>JavaScript</span>
+                <span class="lang-chip"><i class="dot" style="background:#e34c26"></i>HTML/CSS</span>
+              </dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Discord</dt>
+              <dd>
+                <button type="button" class="copy-btn" data-copy="ap0f#0000">
+                  <span class="mono">ap0f#0000</span>
+                  <span class="copy-badge">copy</span>
+                </button>
+              </dd>
+            </div>
+            <div class="dossier-row">
+              <dt>GitHub</dt>
+              <dd><a href="https://github.com/ap0ff" target="_blank" rel="noopener">github.com/ap0ff</a></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <div class="ascii-rule" aria-hidden="true">=-= · =-= · =-= · =-= · =-= · =-= · =-= · =-= · =-=</div>
+
+      <!-- Focus Section -->
+      <section id="focus" class="section">
+        <div class="section-head">
+          <h2>Focus</h2>
+          <span class="mono muted">[ 03 areas ]</span>
+        </div>
+
+        <div class="ow-frame">
+          <article class="forum-entry">
+            <div class="entry-head">
+              <h3>01 · Web &amp; Tooling</h3>
+              <span class="stamp-pill">HTML · JS · API</span>
+            </div>
+            <div class="meta-grid-3">
+              <div><span class="meta-k">AREA</span><span class="meta-v">Frontend &amp; Scripts</span></div>
+              <div><span class="meta-k">SCOPE</span><span class="meta-v">Custom Interfaces</span></div>
+              <div><span class="meta-k">ITEMS</span><span class="meta-v">UI · Bots · Dashboards</span></div>
+            </div>
+            <p>Sample description for your first area of focus. Replace this with your actual skills or services.</p>
+            <div class="tag-row">
+              <span class="win-tag">Responsive UI</span>
+              <span class="win-tag">Automation</span>
+              <span class="win-tag">Custom Tools</span>
+            </div>
+          </article>
+
+          <article class="forum-entry">
+            <div class="entry-head">
+              <h3>02 · Systems &amp; Security</h3>
+              <span class="stamp-pill">Research · Analysis</span>
+            </div>
+            <div class="meta-grid-3">
+              <div><span class="meta-k">AREA</span><span class="meta-v">Security Study</span></div>
+              <div><span class="meta-k">SCOPE</span><span class="meta-v">Lab &amp; Testing</span></div>
+              <div><span class="meta-k">ITEMS</span><span class="meta-v">Notes · Utilities</span></div>
+            </div>
+            <p>Sample description for your second specialty. We can customize the labels and badges to match your work.</p>
+            <div class="tag-row">
+              <span class="win-tag">Analysis</span>
+              <span class="win-tag">Diagnostics</span>
+              <span class="win-tag">Hardening</span>
+            </div>
+          </article>
+
+          <article class="forum-entry">
+            <div class="entry-head">
+              <h3>03 · Personal Archive</h3>
+              <span class="stamp-pill">Notes · Releases</span>
+            </div>
+            <div class="meta-grid-3">
+              <div><span class="meta-k">AREA</span><span class="meta-v">Publications</span></div>
+              <div><span class="meta-k">SCOPE</span><span class="meta-v">Public Showcase</span></div>
+              <div><span class="meta-k">ITEMS</span><span class="meta-v">Links · Demos</span></div>
+            </div>
+            <p>A dedicated space for your featured links, write-ups, or announcements on ap0f.qd.je.</p>
+            <div class="tag-row">
+              <span class="win-tag">Portfolio</span>
+              <span class="win-tag">Changelog</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="ascii-rule" aria-hidden="true">=-= · =-= · =-= · =-= · =-= · =-= · =-= · =-= · =-=</div>
+
+      <!-- Projects Section -->
+      <section id="projects" class="section">
+        <div class="section-head">
+          <h2>Projects</h2>
+          <span class="mono muted">[ featured works ]</span>
+        </div>
+
+        <div class="inset-box notice-box">
+          <em>Template note: Replace these sample Win9x project windows with your real projects, GitHub links, or demos.</em>
+        </div>
+
+        <article class="win-window project-card">
+          <div class="win-titlebar">
+            <div class="titlebar-left">
+              <span class="win-icon">◆</span>
+              <strong>Project-One</strong>
+              <span class="title-sub">v1.0 · Web / Utility</span>
+            </div>
+            <a href="https://github.com/ap0ff" target="_blank" rel="noopener" class="win-btn mini-btn">GitHub →</a>
+          </div>
+          <div class="win-body">
+            <div class="meta-grid-4">
+              <div><span class="meta-k">RELEASE</span><span class="meta-v">2026</span></div>
+              <div><span class="meta-k">LICENSE</span><span class="meta-v">MIT</span></div>
+              <div><span class="meta-k">TARGET</span><span class="meta-v">Web / CLI</span></div>
+              <div><span class="meta-k">STATUS</span><span class="meta-v ok">Active</span></div>
+            </div>
+            <p>Sample project description showing how your featured work appears inside a classic Windows 9x frame.</p>
+            <div class="pipeline-box">
+              Pipeline: Input → Processing → Output → Deploy
+            </div>
+            <div class="tag-row">
+              <span class="win-tag">Fast</span>
+              <span class="win-tag">Lightweight</span>
+              <span class="win-tag">Modular</span>
+            </div>
+            <div class="lang-bar">
+              <span><i class="dot" style="background:#3572A5"></i>Python 62%</span>
+              <span><i class="dot" style="background:#f1e05a"></i>JS 38%</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="win-window project-card">
+          <div class="win-titlebar">
+            <div class="titlebar-left">
+              <span class="win-icon">◆</span>
+              <strong>Project-Two</strong>
+              <span class="title-sub">v0.9 · Prototype</span>
+            </div>
+            <a href="https://github.com/ap0ff" target="_blank" rel="noopener" class="win-btn mini-btn">View →</a>
+          </div>
+          <div class="win-body">
+            <div class="meta-grid-4">
+              <div><span class="meta-k">RELEASE</span><span class="meta-v">2026</span></div>
+              <div><span class="meta-k">LICENSE</span><span class="meta-v">Private</span></div>
+              <div><span class="meta-k">TARGET</span><span class="meta-v">Cross-Platform</span></div>
+              <div><span class="meta-k">STATUS</span><span class="meta-v">In Progress</span></div>
+            </div>
+            <p>Second sample project window. You can add as many project cards as you like or remove them.</p>
+            <div class="tag-row">
+              <span class="win-tag">Automation</span>
+              <span class="win-tag">Dashboard</span>
+            </div>
+            <div class="lang-bar">
+              <span><i class="dot" style="background:#e34c26"></i>HTML 55%</span>
+              <span><i class="dot" style="background:#563d7c"></i>CSS 45%</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="ascii-rule" aria-hidden="true">=-= · =-= · =-= · =-= · =-= · =-= · =-= · =-= · =-=</div>
+
+      <!-- Links Section -->
+      <section id="links" class="section">
+        <div class="section-head">
+          <h2>Links</h2>
+          <span class="mono muted">[ channels ]</span>
+        </div>
+
+        <div class="links-stack">
+          <a href="https://github.com/ap0ff" target="_blank" rel="noopener" class="arrow-card">
+            <div class="arrow-left">
+              <span class="link-badge">GH</span>
+              <div>
+                <strong>GitHub</strong>
+                <span class="sub">github.com/ap0ff — Repositories &amp; code</span>
+              </div>
+            </div>
+            <span class="arrow-anim" aria-hidden="true">
+              <span class="shaft"></span>
+              <span class="head">›</span>
+            </span>
           </a>
-          <button type="button" class="btn btn-ghost" id="copyDomainBtn" data-i18n="copy_link">
-            نسخ رابط الموقع
+
+          <button type="button" class="arrow-card copy-btn-card" data-copy="ap0f#0000">
+            <div class="arrow-left">
+              <span class="link-badge">DC</span>
+              <div>
+                <strong>Discord — click to copy</strong>
+                <span class="sub">ap0f#0000 (replace with your handle)</span>
+              </div>
+            </div>
+            <span class="arrow-anim" aria-hidden="true">
+              <span class="shaft"></span>
+              <span class="head">›</span>
+            </span>
           </button>
+
+          <a href="#top" class="arrow-card">
+            <div class="arrow-left">
+              <span class="link-badge">TG</span>
+              <div>
+                <strong>Telegram / Social</strong>
+                <span class="sub">Placeholder link — tell me your URL</span>
+              </div>
+            </div>
+            <span class="arrow-anim" aria-hidden="true">
+              <span class="shaft"></span>
+              <span class="head">›</span>
+            </span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Sticky Sidebar -->
+    <aside class="sidebar" aria-label="Directory">
+      <!-- Framed Portrait -->
+      <div class="portrait-frame">
+        <div class="portrait-inner">
+          <svg viewBox="0 0 180 180" width="100%" height="180" aria-hidden="true">
+            <defs>
+              <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#141418" />
+                <stop offset="100%" stop-color="#22222a" />
+              </linearGradient>
+            </defs>
+            <rect width="180" height="180" fill="url(#bgGrad)" />
+            <circle cx="90" cy="70" r="30" fill="none" stroke="var(--ow-gold)" stroke-width="2" />
+            <path d="M42 152 C42 118, 138 118, 138 152" fill="none" stroke="var(--ow-gold)" stroke-width="2" />
+            <text x="90" y="77" text-anchor="middle" fill="var(--ow-gold)" font-family="MedievalSharp, serif" font-size="24">AP0F</text>
+            <text x="90" y="166" text-anchor="middle" fill="#9a968e" font-family="IBM Plex Mono, monospace" font-size="10">AVATAR PLACEHOLDER</text>
+          </svg>
         </div>
       </div>
-    </section>
-  </main>
 
-  <footer class="site-footer container">
-    <p>© <span id="year"></span> <strong>ap0f</strong> — <span data-i18n="footer_note">مبني بـ HTML / CSS / JS</span></p>
+      <!-- Sidebar Cards -->
+      <div class="win-window side-card">
+        <div class="win-titlebar"><span class="titlebar-left">Directory</span></div>
+        <div class="win-body side-links">
+          <a href="#overview">▸ Overview</a>
+          <a href="#focus">▸ Focus Areas</a>
+          <a href="#projects">▸ Projects</a>
+          <a href="#links">▸ Contact &amp; Links</a>
+        </div>
+      </div>
+
+      <div class="win-window side-card">
+        <div class="win-titlebar"><span class="titlebar-left">Scope</span></div>
+        <div class="win-body">
+          <dl class="mini-dl">
+            <div><dt>Domain</dt><dd>ap0f.qd.je</dd></div>
+            <div><dt>Host</dt><dd>Netlify Edge</dd></div>
+            <div><dt>Status</dt><dd>Draft v1</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="win-window side-card">
+        <div class="win-titlebar"><span class="titlebar-left">Channels</span></div>
+        <div class="win-body">
+          <div class="gold-chain" aria-hidden="true">✦ ─── ✦ ─── ✦</div>
+          <div class="side-links">
+            <a href="https://github.com/ap0ff" target="_blank" rel="noopener">▸ GitHub</a>
+            <button type="button" class="side-copy" data-copy="ap0f#0000">▸ Discord (copy)</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer page-wrap">
+    <div class="ornament-divider" aria-hidden="true">
+      <svg viewBox="0 0 420 26" width="300" height="18">
+        <line x1="10" y1="13" x2="170" y2="13" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" />
+        <polygon points="210,7 215,13 210,19 205,13" fill="var(--ow-gold)" />
+        <line x1="250" y1="13" x2="410" y2="13" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" />
+      </svg>
+    </div>
+
+    <div class="bracket-nav">
+      [ <a href="#overview">Overview</a> | <a href="#focus">Focus</a> | <a href="#projects">Projects</a> | <a href="#links">Links</a> | <a href="#top">Top of page</a> ]
+    </div>
+
+    <div class="badges-88">
+      <span class="b88 b-silver">AP0F.QD.JE</span>
+      <span class="b88 b-navy">OLD WEB 9X</span>
+      <span class="b88 b-gold">GOLD EDITION</span>
+      <span class="b88 b-crimson">NETLIFY EDGE</span>
+    </div>
+
+    <!-- Win9x Status Bar -->
+    <div class="ow-status">
+      <span class="status-cell">AP0F</span>
+      <span class="status-cell">ap0f.qd.je</span>
+      <span class="status-cell" id="utc-clock">UTC --:--:--</span>
+      <span class="status-cell" id="page-timer">on page 00:00</span>
+    </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- Floating Winamp-style Audio Deck -->
+  <div class="amp-deck" id="amp-deck" data-state="paused">
+    <div class="win-titlebar amp-bar">
+      <div class="titlebar-left">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>AP0F.AMP</span>
+      </div>
+      <button type="button" class="win-btn mini-sq" id="amp-min" title="Minimize/Restore">_</button>
+    </div>
+    <div class="amp-body" id="amp-body">
+      <div class="amp-screen">
+        <div class="amp-top">
+          <span class="mono">AP0F · AUDIO DECK</span>
+          <span class="amp-badge" id="amp-badge">READY</span>
+        </div>
+        <div class="amp-track" dir="rtl">مقطع تجريبي : قابل للتخصيص حسب اختيارك</div>
+      </div>
+      <div class="amp-controls">
+        <button type="button" class="win-btn amp-btn" id="amp-play" title="Play / Pause">▶</button>
+        <button type="button" class="win-btn amp-btn" id="amp-stop" title="Stop">■</button>
+        <span class="mono amp-time" id="amp-time">00:00</span>
+      </div>
+    </div>
+  </div>
 
-  <script src="script.js"></script>
+  <!-- Back to Top -->
+  <button type="button" class="win-btn ow-top-btn" id="top-btn" aria-label="Back to top">▲ TOP</button>
+
+  <!-- Toast Container -->
+  <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+  <script src="app.js"></script>
 </body>
 </html>
