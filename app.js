@@ -66,6 +66,27 @@ setInterval(() => {
   timerEl.textContent = `on page ${fmtTime(secondsOnPage)}`;
 }, 1000);
 
+// Scroll Spy: update URL hash (#overview, #focus, #projects, #links) on scroll
+const spySections = document.querySelectorAll(".spy-section");
+let currentHash = window.location.hash;
+
+const spyObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const nextHash = `#${entry.target.id}`;
+        if (currentHash !== nextHash) {
+          currentHash = nextHash;
+          history.replaceState(null, "", nextHash);
+        }
+      }
+    });
+  },
+  { rootMargin: "-25% 0px -55% 0px", threshold: 0 }
+);
+
+spySections.forEach((sec) => spyObserver.observe(sec));
+
 // Back to Top button
 const topBtn = document.getElementById("top-btn");
 window.addEventListener("scroll", () => {
@@ -73,7 +94,7 @@ window.addEventListener("scroll", () => {
 });
 topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-// Floating Real MP3 Audio Deck (AP0F.AMP)
+// Floating Real MP3 Audio Deck (Autoplay + Continuous Loop)
 const ampDeck = document.getElementById("amp-deck");
 const ampBody = document.getElementById("amp-body");
 const ampMin = document.getElementById("amp-min");
@@ -87,31 +108,59 @@ const ampBadge = document.getElementById("amp-badge");
 const ampTime = document.getElementById("amp-time");
 const audio = document.getElementById("amp-audio");
 
+audio.loop = true;
+let userStopped = false;
+
+function setPlayingUI(isPlaying) {
+  ampDeck.dataset.state = isPlaying ? "playing" : "paused";
+  ampPlay.textContent = isPlaying ? "❚❚" : "▶";
+  ampBadge.textContent = isPlaying ? "PLAYING · LOOP" : "PAUSED";
+}
+
+function tryAutoplay() {
+  if (userStopped || !audio.paused) return;
+  audio.play().then(() => {
+    setPlayingUI(true);
+  }).catch(() => {
+    // Browser blocked unmuted autoplay; start on first interaction
+  });
+}
+
+window.addEventListener("load", () => {
+  tryAutoplay();
+  setTimeout(tryAutoplay, 800);
+});
+
+["pointerdown", "keydown", "touchstart"].forEach((evt) => {
+  document.addEventListener(evt, () => {
+    if (!userStopped && audio.paused) tryAutoplay();
+  }, { once: true });
+});
+
 ampMin.addEventListener("click", () => {
   ampBody.classList.toggle("hidden");
   ampMin.textContent = ampBody.classList.contains("hidden") ? "+" : "_";
 });
 
-function setPlayingUI(isPlaying) {
-  ampDeck.dataset.state = isPlaying ? "playing" : "paused";
-  ampPlay.textContent = isPlaying ? "❚❚" : "▶";
-  ampBadge.textContent = isPlaying ? "PLAYING" : "PAUSED";
-}
-
-ampPlay.addEventListener("click", () => {
+ampPlay.addEventListener("click", (e) => {
+  e.stopPropagation();
   if (audio.paused) {
+    userStopped = false;
     audio.play().then(() => setPlayingUI(true)).catch(() => {});
   } else {
+    userStopped = true;
     audio.pause();
     setPlayingUI(false);
   }
 });
 
-ampStop.addEventListener("click", () => {
+ampStop.addEventListener("click", (e) => {
+  e.stopPropagation();
+  userStopped = true;
   audio.pause();
   audio.currentTime = 0;
   setPlayingUI(false);
-  ampBadge.textContent = "READY";
+  ampBadge.textContent = "STOPPED";
   ampSeek.value = 0;
   ampTime.textContent = "00:00";
 });
@@ -134,11 +183,6 @@ audio.addEventListener("timeupdate", () => {
   if (audio.duration) {
     ampSeek.value = (audio.currentTime / audio.duration) * 100;
   }
-});
-
-audio.addEventListener("ended", () => {
-  setPlayingUI(false);
-  ampBadge.textContent = "READY";
 });
 
 ampSeek.addEventListener("input", () => {
