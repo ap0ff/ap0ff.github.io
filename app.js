@@ -40,7 +40,7 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
       await navigator.clipboard.writeText(val);
       showToast(`Copied: ${val}`);
     } catch {
-      showToast(`Handle: ${val}`);
+      showToast(`Email: ${val}`);
     }
   });
 });
@@ -51,14 +51,19 @@ const timerEl = document.getElementById("page-timer");
 let secondsOnPage = 0;
 
 function pad(n) {
-  return String(n).padStart(2, "0");
+  return String(Math.floor(n)).padStart(2, "0");
+}
+
+function fmtTime(sec) {
+  if (!Number.isFinite(sec) || sec < 0) return "00:00";
+  return `${pad(sec / 60)}:${pad(sec % 60)}`;
 }
 
 setInterval(() => {
   const now = new Date();
   utcEl.textContent = `UTC ${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())}`;
   secondsOnPage++;
-  timerEl.textContent = `on page ${pad(Math.floor(secondsOnPage / 60))}:${pad(secondsOnPage % 60)}`;
+  timerEl.textContent = `on page ${fmtTime(secondsOnPage)}`;
 }, 1000);
 
 // Back to Top button
@@ -68,46 +73,76 @@ window.addEventListener("scroll", () => {
 });
 topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-// Floating Audio Deck (Demo timer + visualizer state)
+// Floating Real MP3 Audio Deck (AP0F.AMP)
 const ampDeck = document.getElementById("amp-deck");
 const ampBody = document.getElementById("amp-body");
 const ampMin = document.getElementById("amp-min");
 const ampPlay = document.getElementById("amp-play");
 const ampStop = document.getElementById("amp-stop");
+const ampRew = document.getElementById("amp-rew");
+const ampFwd = document.getElementById("amp-fwd");
+const ampMute = document.getElementById("amp-mute");
+const ampSeek = document.getElementById("amp-seek");
 const ampBadge = document.getElementById("amp-badge");
 const ampTime = document.getElementById("amp-time");
-
-let ampSeconds = 0;
-let ampInterval = null;
+const audio = document.getElementById("amp-audio");
 
 ampMin.addEventListener("click", () => {
   ampBody.classList.toggle("hidden");
   ampMin.textContent = ampBody.classList.contains("hidden") ? "+" : "_";
 });
 
+function setPlayingUI(isPlaying) {
+  ampDeck.dataset.state = isPlaying ? "playing" : "paused";
+  ampPlay.textContent = isPlaying ? "❚❚" : "▶";
+  ampBadge.textContent = isPlaying ? "PLAYING" : "PAUSED";
+}
+
 ampPlay.addEventListener("click", () => {
-  const playing = ampDeck.dataset.state === "playing";
-  if (playing) {
-    ampDeck.dataset.state = "paused";
-    ampPlay.textContent = "▶";
-    ampBadge.textContent = "PAUSED";
-    clearInterval(ampInterval);
+  if (audio.paused) {
+    audio.play().then(() => setPlayingUI(true)).catch(() => {});
   } else {
-    ampDeck.dataset.state = "playing";
-    ampPlay.textContent = "❚❚";
-    ampBadge.textContent = "PLAYING";
-    ampInterval = setInterval(() => {
-      ampSeconds++;
-      ampTime.textContent = `${pad(Math.floor(ampSeconds / 60))}:${pad(ampSeconds % 60)}`;
-    }, 1000);
+    audio.pause();
+    setPlayingUI(false);
   }
 });
 
 ampStop.addEventListener("click", () => {
-  ampDeck.dataset.state = "paused";
-  ampPlay.textContent = "▶";
+  audio.pause();
+  audio.currentTime = 0;
+  setPlayingUI(false);
   ampBadge.textContent = "READY";
-  ampSeconds = 0;
+  ampSeek.value = 0;
   ampTime.textContent = "00:00";
-  clearInterval(ampInterval);
+});
+
+ampRew.addEventListener("click", () => {
+  audio.currentTime = Math.max(0, audio.currentTime - 10);
+});
+
+ampFwd.addEventListener("click", () => {
+  audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10);
+});
+
+ampMute.addEventListener("click", () => {
+  audio.muted = !audio.muted;
+  ampMute.textContent = audio.muted ? "🔇" : "🔊";
+});
+
+audio.addEventListener("timeupdate", () => {
+  ampTime.textContent = fmtTime(audio.currentTime);
+  if (audio.duration) {
+    ampSeek.value = (audio.currentTime / audio.duration) * 100;
+  }
+});
+
+audio.addEventListener("ended", () => {
+  setPlayingUI(false);
+  ampBadge.textContent = "READY";
+});
+
+ampSeek.addEventListener("input", () => {
+  if (audio.duration) {
+    audio.currentTime = (ampSeek.value / 100) * audio.duration;
+  }
 });

@@ -4,6 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AP0F — ap0f.qd.je</title>
+  <link rel="icon" type="image/x-icon" href="assets/Zebra.ico" />
+  <link rel="shortcut icon" type="image/x-icon" href="assets/Zebra.ico" />
+
+  <!-- Open Graph / Link Preview (Gold & Black INFO card) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ap0f.qd.je/" />
+  <meta property="og:title" content="AP0F — INFO" />
+  <meta property="og:description" content="No OSINT need - ur nightmare | Abdullah (ap0f) — Malware Analysis, Reverse Engineering & Software Security." />
+  <meta property="og:image" content="https://ap0f.qd.je/assets/og-info.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AP0F — INFO" />
+  <meta name="twitter:description" content="No OSINT need - ur nightmare | Abdullah (ap0f)" />
+  <meta name="twitter:image" content="https://ap0f.qd.je/assets/og-info.png" />
+  <meta name="theme-color" content="#d4af37" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=MedievalSharp&display=swap" rel="stylesheet" />
@@ -14,15 +31,15 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="#top" class="brand">
-        <span class="crest" aria-hidden="true">A</span>
-        <span class="brand-name">AP0F</span>
+        <img src="assets/ico-shield.png" alt="" class="crest-img" width="22" height="22" />
+        <span class="brand-name">ap0f</span>
       </a>
 
       <nav class="main-nav" aria-label="Primary">
-        <a href="#overview" class="win-btn nav-btn"><span class="px-dot"></span>Overview</a>
-        <a href="#focus" class="win-btn nav-btn"><span class="px-dot"></span>Focus</a>
-        <a href="#projects" class="win-btn nav-btn"><span class="px-dot"></span>Projects</a>
-        <a href="#links" class="win-btn nav-btn"><span class="px-dot"></span>Links</a>
+        <a href="#overview" class="win-btn nav-btn"><img src="assets/ico-pc.png" alt="" width="14" height="14" />Overview</a>
+        <a href="#focus" class="win-btn nav-btn"><img src="assets/ico-gears.png" alt="" width="14" height="14" />Focus</a>
+        <a href="#projects" class="win-btn nav-btn"><img src="assets/ico-monitor.png" alt="" width="14" height="14" />Projects</a>
+        <a href="#links" class="win-btn nav-btn"><img src="assets/ico-star.png" alt="" width="14" height="14" />Links</a>
       </nav>
 
       <div class="theme-switch" role="group" aria-label="Theme">
@@ -38,14 +55,9 @@
     </div>
   </header>
 
-  <!-- Ornamental Scrollwork Divider -->
+  <!-- Silver Scrollwork Divider -->
   <div class="ornament-divider" aria-hidden="true">
-    <svg viewBox="0 0 420 26" width="320" height="20">
-      <line x1="10" y1="13" x2="170" y2="13" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" />
-      <path d="M180 13 C190 4, 200 4, 210 13 C220 22, 230 22, 240 13" fill="none" stroke="var(--ow-gold)" stroke-width="1.5" />
-      <polygon points="210,7 215,13 210,19 205,13" fill="var(--ow-gold)" />
-      <line x1="250" y1="13" x2="410" y2="13" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" />
-    </svg>
+    <img src="assets/divider-silver.png" alt="" class="silver-divider-img" />
   </div>
 
   <!-- Two-Column Layout -->
@@ -54,31 +66,32 @@
     <main class="main-col">
       <!-- Overview / Hero -->
       <section id="overview" class="section">
-        <h1 class="hero-title">AP0F</h1>
-        <p class="hero-subtitle">Software Development · Security · Digital Projects</p>
+        <h1 class="hero-title">Abdullah <span class="alias-tag">[ap0f]</span></h1>
+        <p class="hero-subtitle">Malware Analysis · Reverse Engineering · Software Security</p>
         <div class="breadcrumb-line">
-          <span>AP0F</span> · <span>[overview]</span> · <span>ap0f.qd.je</span> · <span>Template Preview</span>
+          <span>ap0f</span> · <span>[overview]</span> · <span>IDA Pro</span> · <span>Ghidra</span> · <span>PE / ELF</span>
+        </div>
+
+        <div class="motto-banner">
+          No OSINT need - ur nightmare
         </div>
 
         <div class="inset-box intro-card">
           <figure class="float-emblem">
             <div class="emblem-frame">
-              <svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true">
-                <rect x="6" y="6" width="52" height="52" fill="none" stroke="var(--ow-gold)" stroke-width="2" />
-                <polygon points="32,12 50,32 32,52 14,32" fill="none" stroke="var(--ow-gold-soft)" stroke-width="1.5" />
-                <text x="32" y="38" text-anchor="middle" fill="var(--ow-gold)" font-family="MedievalSharp, serif" font-size="22">A</text>
-              </svg>
+              <img src="assets/skull-green.png" alt="Green Skull" width="68" height="52" />
             </div>
-            <figcaption>digital archive</figcaption>
+            <figcaption>reverse engineering</figcaption>
           </figure>
           <p>
-            Welcome to <strong>ap0f.qd.je</strong>. This is your experimental template inspired by the classic
-            <em>Old Web / Win9x Gold Manuscript</em> style. All titles, descriptions, projects, and links below
-            are placeholders ready to be customized with your own content.
+            Malware analysis, reverse engineering, and software security: behavior analysis, API monitoring,
+            PE/ELF inspection, binary unpacking, static and dynamic analysis with <strong>IDA Pro</strong> and
+            <strong>Ghidra</strong>, binary analysis, and code flow mapping.
           </p>
           <p>
-            Tell me what text, sections, links, or images you want to put here and I will update and publish them
-            directly to your domain.
+            Hands-on experience across <strong>RAT (Remote Access Trojan)</strong> internals,
+            <strong>RCE (Remote Code Execution)</strong> research, and <strong>DDoS</strong> traffic &amp;
+            resilience analysis, alongside custom Python security and OSINT tooling.
           </p>
         </div>
 
@@ -88,32 +101,35 @@
           <dl class="dossier-list">
             <div class="dossier-row">
               <dt>Name</dt>
-              <dd>AP0F <span class="muted">(Placeholder)</span></dd>
+              <dd>Abdullah</dd>
             </div>
             <div class="dossier-row">
-              <dt>Domain</dt>
-              <dd><span class="mono">ap0f.qd.je</span></dd>
+              <dt>Nickname</dt>
+              <dd><span class="mono">ap0f</span></dd>
             </div>
             <div class="dossier-row">
-              <dt>Primary Focus</dt>
-              <dd>Web Apps · Automation · Security</dd>
+              <dt>Focus</dt>
+              <dd>Malware</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Malware Analysis</dt>
+              <dd>Behavior analysis, API monitoring, PE/ELF inspection, binary unpacking</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Reverse Engineering</dt>
+              <dd>Static &amp; dynamic analysis, IDA Pro, Ghidra, binary analysis, code flow mapping</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Security &amp; Research</dt>
+              <dd>RAT (Remote Access Trojan) · RCE · DDoS · Software Security</dd>
             </div>
             <div class="dossier-row">
               <dt>Languages</dt>
               <dd class="chips-wrap">
                 <span class="lang-chip"><i class="dot" style="background:#f34b7d"></i>C++</span>
+                <span class="lang-chip"><i class="dot" style="background:#178600"></i>C#</span>
                 <span class="lang-chip"><i class="dot" style="background:#3572A5"></i>Python</span>
-                <span class="lang-chip"><i class="dot" style="background:#f1e05a"></i>JavaScript</span>
-                <span class="lang-chip"><i class="dot" style="background:#e34c26"></i>HTML/CSS</span>
-              </dd>
-            </div>
-            <div class="dossier-row">
-              <dt>Discord</dt>
-              <dd>
-                <button type="button" class="copy-btn" data-copy="ap0f#0000">
-                  <span class="mono">ap0f#0000</span>
-                  <span class="copy-badge">copy</span>
-                </button>
+                <span class="lang-chip"><i class="dot" style="background:#68a063"></i>Node.js</span>
               </dd>
             </div>
             <div class="dossier-row">
@@ -129,61 +145,66 @@
       <!-- Focus Section -->
       <section id="focus" class="section">
         <div class="section-head">
-          <h2>Focus</h2>
-          <span class="mono muted">[ 03 areas ]</span>
+          <h2><img src="assets/ico-pc.png" alt="" width="18" height="18" /> Focus</h2>
+          <span class="mono muted">Malware Analysis · Reverse Engineering · Software Security</span>
         </div>
 
         <div class="ow-frame">
           <article class="forum-entry">
             <div class="entry-head">
-              <h3>01 · Web &amp; Tooling</h3>
-              <span class="stamp-pill">HTML · JS · API</span>
+              <h3><img src="assets/ico-pc.png" alt="" width="16" height="16" /> Malware Analysis</h3>
+              <span class="stamp-pill"><img src="assets/ico-key.png" alt="" width="11" height="11" /> PE · ELF</span>
             </div>
             <div class="meta-grid-3">
-              <div><span class="meta-k">AREA</span><span class="meta-v">Frontend &amp; Scripts</span></div>
-              <div><span class="meta-k">SCOPE</span><span class="meta-v">Custom Interfaces</span></div>
-              <div><span class="meta-k">ITEMS</span><span class="meta-v">UI · Bots · Dashboards</span></div>
+              <div><span class="meta-k">AREA</span><span class="meta-v">Malware Analysis</span></div>
+              <div><span class="meta-k">SCOPE</span><span class="meta-v">Unpacking · API Monitoring</span></div>
+              <div><span class="meta-k">ITEMS</span><span class="meta-v">4</span></div>
             </div>
-            <p>Sample description for your first area of focus. Replace this with your actual skills or services.</p>
+            <p>Behavior analysis, API monitoring, PE/ELF inspection, and binary unpacking.</p>
             <div class="tag-row">
-              <span class="win-tag">Responsive UI</span>
-              <span class="win-tag">Automation</span>
-              <span class="win-tag">Custom Tools</span>
+              <span class="win-tag">Behavior analysis</span>
+              <span class="win-tag">API monitoring</span>
+              <span class="win-tag">PE/ELF inspection</span>
+              <span class="win-tag">Binary unpacking</span>
             </div>
           </article>
 
           <article class="forum-entry">
             <div class="entry-head">
-              <h3>02 · Systems &amp; Security</h3>
-              <span class="stamp-pill">Research · Analysis</span>
+              <h3><img src="assets/ico-gears.png" alt="" width="16" height="16" /> Reverse Engineering</h3>
+              <span class="stamp-pill"><img src="assets/ico-key.png" alt="" width="11" height="11" /> IDA Pro · Ghidra</span>
             </div>
             <div class="meta-grid-3">
-              <div><span class="meta-k">AREA</span><span class="meta-v">Security Study</span></div>
-              <div><span class="meta-k">SCOPE</span><span class="meta-v">Lab &amp; Testing</span></div>
-              <div><span class="meta-k">ITEMS</span><span class="meta-v">Notes · Utilities</span></div>
+              <div><span class="meta-k">AREA</span><span class="meta-v">Reverse Engineering</span></div>
+              <div><span class="meta-k">SCOPE</span><span class="meta-v">Static · Dynamic</span></div>
+              <div><span class="meta-k">ITEMS</span><span class="meta-v">5</span></div>
             </div>
-            <p>Sample description for your second specialty. We can customize the labels and badges to match your work.</p>
+            <p>Static and dynamic analysis, IDA Pro, Ghidra, binary analysis, and code flow mapping.</p>
             <div class="tag-row">
-              <span class="win-tag">Analysis</span>
-              <span class="win-tag">Diagnostics</span>
-              <span class="win-tag">Hardening</span>
+              <span class="win-tag">Static &amp; dynamic analysis</span>
+              <span class="win-tag">IDA Pro</span>
+              <span class="win-tag">Ghidra</span>
+              <span class="win-tag">Binary analysis</span>
+              <span class="win-tag">Code flow mapping</span>
             </div>
           </article>
 
           <article class="forum-entry">
             <div class="entry-head">
-              <h3>03 · Personal Archive</h3>
-              <span class="stamp-pill">Notes · Releases</span>
+              <h3><img src="assets/ico-shield.png" alt="" width="16" height="16" /> Software &amp; Offensive Security</h3>
+              <span class="stamp-pill"><img src="assets/ico-key.png" alt="" width="11" height="11" /> RAT · RCE · DDoS</span>
             </div>
             <div class="meta-grid-3">
-              <div><span class="meta-k">AREA</span><span class="meta-v">Publications</span></div>
-              <div><span class="meta-k">SCOPE</span><span class="meta-v">Public Showcase</span></div>
-              <div><span class="meta-k">ITEMS</span><span class="meta-v">Links · Demos</span></div>
+              <div><span class="meta-k">AREA</span><span class="meta-v">Software Security</span></div>
+              <div><span class="meta-k">SCOPE</span><span class="meta-v">RAT · RCE · DDoS</span></div>
+              <div><span class="meta-k">ITEMS</span><span class="meta-v">4</span></div>
             </div>
-            <p>A dedicated space for your featured links, write-ups, or announcements on ap0f.qd.je.</p>
+            <p>Software security across Malware Analysis, RAT (Remote Access Trojan) research, RCE exploitation concepts, and DDoS mitigation &amp; analysis.</p>
             <div class="tag-row">
-              <span class="win-tag">Portfolio</span>
-              <span class="win-tag">Changelog</span>
+              <span class="win-tag">RAT (Remote Access Trojan)</span>
+              <span class="win-tag">RCE</span>
+              <span class="win-tag">DDoS</span>
+              <span class="win-tag">Software Security</span>
             </div>
           </article>
         </div>
@@ -194,70 +215,130 @@
       <!-- Projects Section -->
       <section id="projects" class="section">
         <div class="section-head">
-          <h2>Projects</h2>
-          <span class="mono muted">[ featured works ]</span>
+          <h2><img src="assets/ico-monitor.png" alt="" width="18" height="18" /> Projects</h2>
+          <span class="mono muted">[ tools &amp; suites ]</span>
         </div>
 
-        <div class="inset-box notice-box">
-          <em>Template note: Replace these sample Win9x project windows with your real projects, GitHub links, or demos.</em>
-        </div>
-
+        <!-- 1. ZebraEax -->
         <article class="win-window project-card">
           <div class="win-titlebar">
             <div class="titlebar-left">
-              <span class="win-icon">◆</span>
-              <strong>Project-One</strong>
-              <span class="title-sub">v1.0 · Web / Utility</span>
+              <img src="assets/Zebra.ico" alt="" width="16" height="16" />
+              <strong>ZebraEax</strong>
+              <span class="title-sub">Security &amp; Binary Utility</span>
             </div>
             <a href="https://github.com/ap0ff" target="_blank" rel="noopener" class="win-btn mini-btn">GitHub →</a>
           </div>
           <div class="win-body">
             <div class="meta-grid-4">
               <div><span class="meta-k">RELEASE</span><span class="meta-v">2026</span></div>
-              <div><span class="meta-k">LICENSE</span><span class="meta-v">MIT</span></div>
-              <div><span class="meta-k">TARGET</span><span class="meta-v">Web / CLI</span></div>
+              <div><span class="meta-k">AUTHOR</span><span class="meta-v">ap0f</span></div>
+              <div><span class="meta-k">TARGET</span><span class="meta-v">Windows / x64</span></div>
               <div><span class="meta-k">STATUS</span><span class="meta-v ok">Active</span></div>
             </div>
-            <p>Sample project description showing how your featured work appears inside a classic Windows 9x frame.</p>
-            <div class="pipeline-box">
-              Pipeline: Input → Processing → Output → Deploy
-            </div>
+            <p>Custom-built desktop utility and security toolset engineered by ap0f, focused on streamlined low-level operations, inspection, and fast execution.</p>
             <div class="tag-row">
-              <span class="win-tag">Fast</span>
-              <span class="win-tag">Lightweight</span>
-              <span class="win-tag">Modular</span>
-            </div>
-            <div class="lang-bar">
-              <span><i class="dot" style="background:#3572A5"></i>Python 62%</span>
-              <span><i class="dot" style="background:#f1e05a"></i>JS 38%</span>
+              <span class="win-tag">ZebraEax</span>
+              <span class="win-tag">Low-Level</span>
+              <span class="win-tag">Windows</span>
             </div>
           </div>
         </article>
 
+        <!-- 2. Username Checker -->
         <article class="win-window project-card">
           <div class="win-titlebar">
             <div class="titlebar-left">
-              <span class="win-icon">◆</span>
-              <strong>Project-Two</strong>
-              <span class="title-sub">v0.9 · Prototype</span>
+              <img src="assets/ico-pc.png" alt="" width="15" height="15" />
+              <strong>AP0F Username Checker</strong>
+              <span class="title-sub">Proxy-Supported Availability Scanner</span>
             </div>
-            <a href="https://github.com/ap0ff" target="_blank" rel="noopener" class="win-btn mini-btn">View →</a>
+            <a href="https://github.com/ap0ff" target="_blank" rel="noopener" class="win-btn mini-btn">GitHub →</a>
           </div>
           <div class="win-body">
             <div class="meta-grid-4">
-              <div><span class="meta-k">RELEASE</span><span class="meta-v">2026</span></div>
-              <div><span class="meta-k">LICENSE</span><span class="meta-v">Private</span></div>
-              <div><span class="meta-k">TARGET</span><span class="meta-v">Cross-Platform</span></div>
-              <div><span class="meta-k">STATUS</span><span class="meta-v">In Progress</span></div>
+              <div><span class="meta-k">LANGUAGE</span><span class="meta-v">Python</span></div>
+              <div><span class="meta-k">PROXY</span><span class="meta-v">Supported</span></div>
+              <div><span class="meta-k">TARGET</span><span class="meta-v">Major Platforms</span></div>
+              <div><span class="meta-k">STATUS</span><span class="meta-v ok">Active</span></div>
             </div>
-            <p>Second sample project window. You can add as many project cards as you like or remove them.</p>
+            <p>High-speed username availability checker that scans handles across most popular social platforms and services with built-in proxy rotation and token support.</p>
+            <div class="proj-shot">
+              <img src="assets/proj-username-checker.png" alt="AP0F Username Checker Screenshot" loading="lazy" />
+            </div>
             <div class="tag-row">
-              <span class="win-tag">Automation</span>
-              <span class="win-tag">Dashboard</span>
+              <span class="win-tag">Username Checker</span>
+              <span class="win-tag">Proxy Support</span>
+              <span class="win-tag">Multi-Platform</span>
             </div>
-            <div class="lang-bar">
-              <span><i class="dot" style="background:#e34c26"></i>HTML 55%</span>
-              <span><i class="dot" style="background:#563d7c"></i>CSS 45%</span>
+          </div>
+        </article>
+
+        <!-- 3. AP0F Rootshell -->
+        <article class="win-window project-card">
+          <div class="win-titlebar">
+            <div class="titlebar-left">
+              <img src="assets/ico-shield.png" alt="" width="15" height="15" />
+              <strong>AP0F Rootshell — Cyber Suite</strong>
+              <span class="title-sub">~80 Modules · OSINT · Forensics · Network</span>
+            </div>
+            <a href="https://github.com/ap0ff" target="_blank" rel="noopener" class="win-btn mini-btn">GitHub →</a>
+          </div>
+          <div class="win-body">
+            <div class="meta-grid-4">
+              <div><span class="meta-k">MODULES</span><span class="meta-v">~80 Tools (8 Menus)</span></div>
+              <div><span class="meta-k">OSINT</span><span class="meta-v">Phone · Email · Social</span></div>
+              <div><span class="meta-k">FORENSICS</span><span class="meta-v">PE · Hash · CVE</span></div>
+              <div><span class="meta-k">STATUS</span><span class="meta-v ok">Active</span></div>
+            </div>
+            <p>
+              All-in-one terminal cyber suite packing nearly <strong>80 tools</strong> across 8 interactive menus:
+              <strong>OSINT</strong> for phone numbers, emails &amp; social profiles, <strong>Domain &amp; Web Intelligence</strong>
+              (WHOIS, DNS, SSL, subdomains), <strong>Network Probing</strong> (port spray, traceroute, banner grab),
+              <strong>IP &amp; Hardware Intel</strong>, <strong>Malware &amp; Binary Forensics</strong> (PE analyzer, hash/VirusTotal lookup, steganography, CVE lookup),
+              and <strong>Cryptography &amp; System Telemetry</strong>.
+            </p>
+            <div class="proj-shot proj-shot-penguin">
+              <img src="assets/proj-rootshell-penguin.png" alt="AP0F Rootshell Penguin Banner" loading="lazy" />
+            </div>
+            <div class="pipeline-box">
+              8 Menus · OSINT (Phone/Email/User) · Domain/DNS · Network Scan · PE/Hash Forensics · Crypto
+            </div>
+            <div class="tag-row">
+              <span class="win-tag">Phone &amp; Email OSINT</span>
+              <span class="win-tag">~80 Features</span>
+              <span class="win-tag">PE Forensics</span>
+              <span class="win-tag">Network Probing</span>
+              <span class="win-tag">Cryptography</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. AP0F Stealer / Python Info Grabber -->
+        <article class="win-window project-card">
+          <div class="win-titlebar">
+            <div class="titlebar-left">
+              <img src="assets/ico-gears.png" alt="" width="15" height="15" />
+              <strong>AP0F Stealer 2.4</strong>
+              <span class="title-sub">Python Information Grabber</span>
+            </div>
+            <a href="https://github.com/ap0ff" target="_blank" rel="noopener" class="win-btn mini-btn">GitHub →</a>
+          </div>
+          <div class="win-body">
+            <div class="meta-grid-4">
+              <div><span class="meta-k">VERSION</span><span class="meta-v">v2.4</span></div>
+              <div><span class="meta-k">LANGUAGE</span><span class="meta-v">Python</span></div>
+              <div><span class="meta-k">INTERFACE</span><span class="meta-v">Custom GUI Builder</span></div>
+              <div><span class="meta-k">STATUS</span><span class="meta-v ok">Research</span></div>
+            </div>
+            <p>Custom Python-built information grabber and research tool featuring a dedicated dark GUI builder, password lock, webhook testing, and configurable build modes.</p>
+            <div class="proj-shot">
+              <img src="assets/proj-stealer.png" alt="AP0F Stealer 2.4 Screenshot" loading="lazy" />
+            </div>
+            <div class="tag-row">
+              <span class="win-tag">Python</span>
+              <span class="win-tag">Info Grabber</span>
+              <span class="win-tag">Custom GUI</span>
             </div>
           </div>
         </article>
@@ -268,106 +349,145 @@
       <!-- Links Section -->
       <section id="links" class="section">
         <div class="section-head">
-          <h2>Links</h2>
-          <span class="mono muted">[ channels ]</span>
+          <h2><img src="assets/ico-star.png" alt="" width="18" height="18" /> Links &amp; Contact</h2>
+          <span class="mono muted">[ all channels ]</span>
         </div>
 
         <div class="links-stack">
           <a href="https://github.com/ap0ff" target="_blank" rel="noopener" class="arrow-card">
             <div class="arrow-left">
               <span class="link-badge">GH</span>
-              <div>
-                <strong>GitHub</strong>
-                <span class="sub">github.com/ap0ff — Repositories &amp; code</span>
-              </div>
+              <div><strong>GitHub</strong><span class="sub">github.com/ap0ff</span></div>
             </div>
-            <span class="arrow-anim" aria-hidden="true">
-              <span class="shaft"></span>
-              <span class="head">›</span>
-            </span>
+            <span class="arrow-anim" aria-hidden="true"><span class="shaft"></span><span class="head">›</span></span>
           </a>
 
-          <button type="button" class="arrow-card copy-btn-card" data-copy="ap0f#0000">
+          <a href="https://www.youtube.com/@ap0f_1" target="_blank" rel="noopener" class="arrow-card">
             <div class="arrow-left">
-              <span class="link-badge">DC</span>
-              <div>
-                <strong>Discord — click to copy</strong>
-                <span class="sub">ap0f#0000 (replace with your handle)</span>
-              </div>
+              <span class="link-badge">YT</span>
+              <div><strong>YouTube</strong><span class="sub">youtube.com/@ap0f_1</span></div>
             </div>
-            <span class="arrow-anim" aria-hidden="true">
-              <span class="shaft"></span>
-              <span class="head">›</span>
-            </span>
-          </button>
-
-          <a href="#top" class="arrow-card">
-            <div class="arrow-left">
-              <span class="link-badge">TG</span>
-              <div>
-                <strong>Telegram / Social</strong>
-                <span class="sub">Placeholder link — tell me your URL</span>
-              </div>
-            </div>
-            <span class="arrow-anim" aria-hidden="true">
-              <span class="shaft"></span>
-              <span class="head">›</span>
-            </span>
+            <span class="arrow-anim" aria-hidden="true"><span class="shaft"></span><span class="head">›</span></span>
           </a>
+
+          <a href="https://www.instagram.com/ap0f_/" target="_blank" rel="noopener" class="arrow-card">
+            <div class="arrow-left">
+              <span class="link-badge">IG</span>
+              <div><strong>Instagram</strong><span class="sub">instagram.com/ap0f_/</span></div>
+            </div>
+            <span class="arrow-anim" aria-hidden="true"><span class="shaft"></span><span class="head">›</span></span>
+          </a>
+
+          <a href="https://vsco.co/ap0f/gallery" target="_blank" rel="noopener" class="arrow-card">
+            <div class="arrow-left">
+              <span class="link-badge">VS</span>
+              <div><strong>VSCO</strong><span class="sub">vsco.co/ap0f/gallery</span></div>
+            </div>
+            <span class="arrow-anim" aria-hidden="true"><span class="shaft"></span><span class="head">›</span></span>
+          </a>
+
+          <a href="https://www.tiktok.com/@ap0f" target="_blank" rel="noopener" class="arrow-card">
+            <div class="arrow-left">
+              <span class="link-badge">TT</span>
+              <div><strong>TikTok</strong><span class="sub">@ap0f</span></div>
+            </div>
+            <span class="arrow-anim" aria-hidden="true"><span class="shaft"></span><span class="head">›</span></span>
+          </a>
+
+          <a href="https://tellonym.me/ap0ff" target="_blank" rel="noopener" class="arrow-card">
+            <div class="arrow-left">
+              <span class="link-badge">TL</span>
+              <div><strong>Tellonym</strong><span class="sub">tellonym.me/ap0ff</span></div>
+            </div>
+            <span class="arrow-anim" aria-hidden="true"><span class="shaft"></span><span class="head">›</span></span>
+          </a>
+
+          <a href="https://steamcommunity.com/id/ap0f3" target="_blank" rel="noopener" class="arrow-card">
+            <div class="arrow-left">
+              <span class="link-badge">ST</span>
+              <div><strong>Steam</strong><span class="sub">User: ap0f3</span></div>
+            </div>
+            <span class="arrow-anim" aria-hidden="true"><span class="shaft"></span><span class="head">›</span></span>
+          </a>
+
+          <a href="https://www.snapchat.com/add/ap0f_1" target="_blank" rel="noopener" class="arrow-card">
+            <div class="arrow-left">
+              <span class="link-badge">SC</span>
+              <div><strong>Snapchat</strong><span class="sub">User: ap0f_1</span></div>
+            </div>
+            <span class="arrow-anim" aria-hidden="true"><span class="shaft"></span><span class="head">›</span></span>
+          </a>
+        </div>
+
+        <div class="dossier-box email-box">
+          <span class="dossier-tab">EMAILS · CLICK TO COPY</span>
+          <dl class="dossier-list">
+            <div class="dossier-row">
+              <dt>ProtonMail</dt>
+              <dd><button type="button" class="copy-btn" data-copy="ap0f@protonmail.com"><span class="mono">ap0f@protonmail.com</span><span class="copy-badge">copy</span></button></dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Gmail 01</dt>
+              <dd><button type="button" class="copy-btn" data-copy="aboodon06@gmail.com"><span class="mono">aboodon06@gmail.com</span><span class="copy-badge">copy</span></button></dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Gmail 02</dt>
+              <dd><button type="button" class="copy-btn" data-copy="onabood06@gmail.com"><span class="mono">onabood06@gmail.com</span><span class="copy-badge">copy</span></button></dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Gmail 03</dt>
+              <dd><button type="button" class="copy-btn" data-copy="aboodon05@gmail.com"><span class="mono">aboodon05@gmail.com</span><span class="copy-badge">copy</span></button></dd>
+            </div>
+          </dl>
         </div>
       </section>
     </main>
 
     <!-- Right Sticky Sidebar -->
     <aside class="sidebar" aria-label="Directory">
-      <!-- Framed Portrait -->
+      <!-- Personal Photo inside exact frame-gold.gif border -->
       <div class="portrait-frame">
         <div class="portrait-inner">
-          <svg viewBox="0 0 180 180" width="100%" height="180" aria-hidden="true">
-            <defs>
-              <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#141418" />
-                <stop offset="100%" stop-color="#22222a" />
-              </linearGradient>
-            </defs>
-            <rect width="180" height="180" fill="url(#bgGrad)" />
-            <circle cx="90" cy="70" r="30" fill="none" stroke="var(--ow-gold)" stroke-width="2" />
-            <path d="M42 152 C42 118, 138 118, 138 152" fill="none" stroke="var(--ow-gold)" stroke-width="2" />
-            <text x="90" y="77" text-anchor="middle" fill="var(--ow-gold)" font-family="MedievalSharp, serif" font-size="24">AP0F</text>
-            <text x="90" y="166" text-anchor="middle" fill="#9a968e" font-family="IBM Plex Mono, monospace" font-size="10">AVATAR PLACEHOLDER</text>
-          </svg>
+          <img src="assets/avatar.jpg" alt="Abdullah (ap0f)" class="avatar-img" />
         </div>
       </div>
 
-      <!-- Sidebar Cards -->
+      <!-- Directory Card -->
       <div class="win-window side-card">
         <div class="win-titlebar"><span class="titlebar-left">Directory</span></div>
         <div class="win-body side-links">
-          <a href="#overview">▸ Overview</a>
-          <a href="#focus">▸ Focus Areas</a>
-          <a href="#projects">▸ Projects</a>
-          <a href="#links">▸ Contact &amp; Links</a>
+          <a href="#overview"><img src="assets/ico-pc.png" alt="" width="13" height="13" /> Overview</a>
+          <a href="#focus"><img src="assets/ico-gears.png" alt="" width="13" height="13" /> Focus Areas</a>
+          <a href="#projects"><img src="assets/ico-monitor.png" alt="" width="13" height="13" /> Projects</a>
+          <a href="#links"><img src="assets/ico-star.png" alt="" width="13" height="13" /> Contact &amp; Links</a>
         </div>
       </div>
 
+      <!-- Scope Card (No Netlify Edge, No Draft v1) -->
       <div class="win-window side-card">
         <div class="win-titlebar"><span class="titlebar-left">Scope</span></div>
         <div class="win-body">
           <dl class="mini-dl">
-            <div><dt>Domain</dt><dd>ap0f.qd.je</dd></div>
-            <div><dt>Host</dt><dd>Netlify Edge</dd></div>
-            <div><dt>Status</dt><dd>Draft v1</dd></div>
+            <div><dt>Name</dt><dd>Abdullah</dd></div>
+            <div><dt>Alias</dt><dd>ap0f</dd></div>
+            <div><dt>Focus</dt><dd>Malware</dd></div>
+            <div><dt>Tools</dt><dd>IDA · Ghidra</dd></div>
           </dl>
         </div>
       </div>
 
+      <!-- Channels Card -->
       <div class="win-window side-card">
         <div class="win-titlebar"><span class="titlebar-left">Channels</span></div>
         <div class="win-body">
           <div class="gold-chain" aria-hidden="true">✦ ─── ✦ ─── ✦</div>
           <div class="side-links">
-            <a href="https://github.com/ap0ff" target="_blank" rel="noopener">▸ GitHub</a>
-            <button type="button" class="side-copy" data-copy="ap0f#0000">▸ Discord (copy)</button>
+            <a href="https://github.com/ap0ff" target="_blank" rel="noopener">▸ GitHub (ap0ff)</a>
+            <a href="https://www.youtube.com/@ap0f_1" target="_blank" rel="noopener">▸ YouTube (@ap0f_1)</a>
+            <a href="https://www.instagram.com/ap0f_/" target="_blank" rel="noopener">▸ Instagram (@ap0f_)</a>
+            <a href="https://www.tiktok.com/@ap0f" target="_blank" rel="noopener">▸ TikTok (@ap0f)</a>
+            <a href="https://tellonym.me/ap0ff" target="_blank" rel="noopener">▸ Tellonym</a>
+            <button type="button" class="side-copy" data-copy="ap0f@protonmail.com">▸ ProtonMail (copy)</button>
           </div>
         </div>
       </div>
@@ -376,28 +496,29 @@
 
   <!-- Footer -->
   <footer class="site-footer page-wrap">
+    <!-- Dragons Ornament -->
+    <div class="dragons-wrap" aria-hidden="true">
+      <img src="assets/dragons.png" alt="" class="dragons-img" />
+    </div>
+
     <div class="ornament-divider" aria-hidden="true">
-      <svg viewBox="0 0 420 26" width="300" height="18">
-        <line x1="10" y1="13" x2="170" y2="13" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" />
-        <polygon points="210,7 215,13 210,19 205,13" fill="var(--ow-gold)" />
-        <line x1="250" y1="13" x2="410" y2="13" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" />
-      </svg>
+      <img src="assets/divider-silver.png" alt="" class="silver-divider-img" />
     </div>
 
     <div class="bracket-nav">
-      [ <a href="#overview">Overview</a> | <a href="#focus">Focus</a> | <a href="#projects">Projects</a> | <a href="#links">Links</a> | <a href="#top">Top of page</a> ]
+      [ <a href="#overview">Overview</a> | <a href="#focus">Focus</a> | <a href="#projects">Projects</a> | <a href="#links">Links</a> | <a href="https://github.com/ap0ff" target="_blank" rel="noopener">GitHub</a> | <a href="#top">Top of page</a> ]
     </div>
 
     <div class="badges-88">
-      <span class="b88 b-silver">AP0F.QD.JE</span>
-      <span class="b88 b-navy">OLD WEB 9X</span>
-      <span class="b88 b-gold">GOLD EDITION</span>
-      <span class="b88 b-crimson">NETLIFY EDGE</span>
+      <span class="b88 b-silver">MALWARE ANALYSIS</span>
+      <span class="b88 b-navy">REVERSE ENG</span>
+      <span class="b88 b-gold">AP0F ROOTSHELL</span>
+      <span class="b88 b-crimson">NO OSINT NEED</span>
     </div>
 
     <!-- Win9x Status Bar -->
     <div class="ow-status">
-      <span class="status-cell">AP0F</span>
+      <span class="status-cell">Abdullah · ap0f</span>
       <span class="status-cell">ap0f.qd.je</span>
       <span class="status-cell" id="utc-clock">UTC --:--:--</span>
       <span class="status-cell" id="page-timer">on page 00:00</span>
@@ -419,14 +540,19 @@
           <span class="mono">AP0F · AUDIO DECK</span>
           <span class="amp-badge" id="amp-badge">READY</span>
         </div>
-        <div class="amp-track" dir="rtl">مقطع تجريبي : قابل للتخصيص حسب اختيارك</div>
+        <div class="amp-track">ap0f — Custom Track</div>
+        <input type="range" id="amp-seek" class="amp-seek" min="0" max="100" value="0" aria-label="Seek audio" />
       </div>
       <div class="amp-controls">
+        <button type="button" class="win-btn amp-btn" id="amp-rew" title="Rewind 10s">«</button>
         <button type="button" class="win-btn amp-btn" id="amp-play" title="Play / Pause">▶</button>
         <button type="button" class="win-btn amp-btn" id="amp-stop" title="Stop">■</button>
+        <button type="button" class="win-btn amp-btn" id="amp-fwd" title="Forward 10s">»</button>
+        <button type="button" class="win-btn amp-btn" id="amp-mute" title="Mute / Unmute">🔊</button>
         <span class="mono amp-time" id="amp-time">00:00</span>
       </div>
     </div>
+    <audio id="amp-audio" src="assets/audio.mp3" preload="metadata"></audio>
   </div>
 
   <!-- Back to Top -->
