@@ -94,7 +94,7 @@ window.addEventListener("scroll", () => {
 });
 topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-// Floating Real MP3 Audio Deck (Autoplay + Continuous Loop)
+// Floating Real MP3 Audio Deck (BOZO.AMP style: Autoplay + Continuous Loop + Volume)
 const ampDeck = document.getElementById("amp-deck");
 const ampBody = document.getElementById("amp-body");
 const ampMin = document.getElementById("amp-min");
@@ -104,26 +104,28 @@ const ampRew = document.getElementById("amp-rew");
 const ampFwd = document.getElementById("amp-fwd");
 const ampMute = document.getElementById("amp-mute");
 const ampSeek = document.getElementById("amp-seek");
+const ampVol = document.getElementById("amp-vol");
+const ampVolPct = document.getElementById("amp-vol-pct");
 const ampBadge = document.getElementById("amp-badge");
 const ampTime = document.getElementById("amp-time");
+const ampDur = document.getElementById("amp-dur");
 const audio = document.getElementById("amp-audio");
 
 audio.loop = true;
+audio.volume = 0.8;
 let userStopped = false;
 
 function setPlayingUI(isPlaying) {
   ampDeck.dataset.state = isPlaying ? "playing" : "paused";
   ampPlay.textContent = isPlaying ? "❚❚" : "▶";
-  ampBadge.textContent = isPlaying ? "PLAYING · LOOP" : "PAUSED";
+  ampBadge.textContent = isPlaying ? "PLAYING" : "PAUSED";
 }
 
 function tryAutoplay() {
   if (userStopped || !audio.paused) return;
   audio.play().then(() => {
     setPlayingUI(true);
-  }).catch(() => {
-    // Browser blocked unmuted autoplay; start on first interaction
-  });
+  }).catch(() => {});
 }
 
 window.addEventListener("load", () => {
@@ -178,9 +180,22 @@ ampMute.addEventListener("click", () => {
   ampMute.textContent = audio.muted ? "🔇" : "🔊";
 });
 
+ampVol.addEventListener("input", () => {
+  const v = Number(ampVol.value);
+  audio.volume = v / 100;
+  audio.muted = v === 0;
+  ampMute.textContent = audio.muted ? "🔇" : "🔊";
+  ampVolPct.textContent = `${v}%`;
+});
+
+audio.addEventListener("loadedmetadata", () => {
+  ampDur.textContent = fmtTime(audio.duration);
+});
+
 audio.addEventListener("timeupdate", () => {
   ampTime.textContent = fmtTime(audio.currentTime);
   if (audio.duration) {
+    ampDur.textContent = fmtTime(audio.duration);
     ampSeek.value = (audio.currentTime / audio.duration) * 100;
   }
 });
