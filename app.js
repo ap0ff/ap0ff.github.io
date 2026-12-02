@@ -128,15 +128,20 @@ function tryAutoplay() {
   }).catch(() => {});
 }
 
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", tryAutoplay);
+} else {
+  tryAutoplay();
+}
 window.addEventListener("load", () => {
   tryAutoplay();
-  setTimeout(tryAutoplay, 800);
+  setTimeout(tryAutoplay, 600);
 });
 
-["pointerdown", "keydown", "touchstart"].forEach((evt) => {
+["pointerdown", "keydown", "touchstart", "wheel"].forEach((evt) => {
   document.addEventListener(evt, () => {
     if (!userStopped && audio.paused) tryAutoplay();
-  }, { once: true });
+  }, { once: true, passive: true });
 });
 
 ampMin.addEventListener("click", () => {
