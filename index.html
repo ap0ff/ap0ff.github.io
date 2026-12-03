@@ -79,7 +79,11 @@
         <div class="inset-box intro-card">
           <figure class="float-emblem">
             <div class="emblem-frame">
-              <video class="skull-video" src="assets/skull-video.mp4" autoplay loop muted playsinline width="88" height="88"></video>
+              <video class="skull-video" autoplay loop muted playsinline poster="assets/skull-gold.png" width="88" height="88" aria-label="Spinning golden emblem">
+                <source src="assets/b-emblem.webm" type="video/webm" />
+                <source src="assets/b-emblem.mp4" type="video/mp4" />
+                <source src="assets/b-emblem.mov" type="video/quicktime" />
+              </video>
             </div>
             <figcaption>reverse engineering</figcaption>
           </figure>
@@ -145,7 +149,7 @@
       <!-- Focus Section -->
       <section id="focus" class="section spy-section">
         <div class="section-head">
-          <h2><img src="assets/ico-gears.png" alt="" width="20" height="20" /> Focus</h2>
+          <h2><img src="assets/icon-pc.gif" alt="" width="20" height="20" style="image-rendering: pixelated;" /> Focus</h2>
           <span class="mono muted">Malware Analysis · Reverse Engineering · Software Security</span>
         </div>
 
@@ -552,9 +556,9 @@
       <div class="amp-screen">
         <div class="amp-top">
           <span class="mono">AP0F · AUDIO DECK</span>
-          <span class="amp-badge" id="amp-badge">PLAYING</span>
+          <span class="amp-badge" id="amp-badge">READY</span>
         </div>
-        <div class="amp-track">Hiç Işık Yok — No.1, Melek Mosso</div>
+        <div class="amp-track" aria-label="Track: Hiç Işık Yok   No.1, Melek Mosso">Hiç Işık Yok&nbsp;&nbsp;&nbsp;No.1, Melek Mosso</div>
       </div>
 
       <div class="amp-seek-row">
@@ -573,7 +577,7 @@
         <span class="mono amp-vol-pct" id="amp-vol-pct">80%</span>
       </div>
     </div>
-    <audio id="amp-audio" src="assets/audio.mp3" preload="auto" autoplay loop></audio>
+    <audio id="amp-audio" src="assets/audio.mp3" preload="auto" autoplay loop aria-label="Hiç Işık Yok   No.1, Melek Mosso"></audio>
   </div>
 
   <!-- Back to Top -->

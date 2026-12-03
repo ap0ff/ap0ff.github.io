@@ -260,15 +260,15 @@ a:hover { color: var(--ow-link-hover); text-decoration: underline; }
 }
 .emblem-frame {
   border: 2px solid var(--ow-double-border);
-  padding: 4px;
-  background: #0a0a0c;
+  padding: 6px;
+  background: var(--ow-surface-alt);
   overflow: hidden;
 }
 .skull-video {
   display: block;
   width: 88px;
   height: 88px;
-  object-fit: cover;
+  object-fit: contain;
 }
 @keyframes skullFloatSpin {
   0%   { transform: translateY(0) rotateY(0deg) scale(1); }
@@ -551,30 +551,50 @@ a:hover { color: var(--ow-link-hover); text-decoration: underline; }
   object-position: center 20%;
 }
 
-.side-links { display: flex; flex-direction: column; gap: 6px; font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+.sidebar .win-body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.side-links {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+}
 .side-links a, .side-links a:visited {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: var(--ow-link);
+  gap: 7px;
+  color: #a3c4ff;
+  font-weight: 600;
 }
-.side-links a:hover { color: var(--ow-link-hover); text-decoration: underline; }
+html.light .side-links a, html.light .side-links a:visited { color: #000080; }
+.side-links a:hover { color: var(--ow-gold); text-decoration: underline; }
 .side-copy {
   background: none;
   border: none;
   padding: 0;
   text-align: left;
-  color: var(--ow-link);
+  color: #a3c4ff;
   font: inherit;
+  font-weight: 600;
 }
-.side-copy:hover { color: var(--ow-link-hover); text-decoration: underline; }
+html.light .side-copy { color: #000080; }
+.side-copy:hover { color: var(--ow-gold); text-decoration: underline; }
 .gold-chain { text-align: center; color: var(--ow-gold); font-size: 12px; margin-bottom: 8px; }
 
-.mini-dl { margin: 0; font-family: "IBM Plex Mono", monospace; font-size: 12px; }
-.mini-dl div { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dotted var(--ow-rule); }
+.mini-dl {
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.mini-dl div { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dotted var(--ow-rule); }
 .mini-dl div:last-child { border-bottom: none; }
-.mini-dl dt { color: var(--ow-ink-muted); }
-.mini-dl dd { margin: 0; }
+.mini-dl dt { color: var(--ow-ink-soft); font-weight: 600; }
+.mini-dl dd { margin: 0; color: var(--ow-ink); font-weight: 700; }
 
 /* Footer */
 .site-footer { margin-top: 20px; text-align: center; }

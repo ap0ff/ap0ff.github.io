@@ -121,12 +121,42 @@ function setPlayingUI(isPlaying) {
   ampBadge.textContent = isPlaying ? "PLAYING" : "PAUSED";
 }
 
+const AUTOPLAY_EVENTS = ["pointerdown", "keydown", "touchstart", "scroll", "wheel"];
+
+function removeAutoplayListeners() {
+  AUTOPLAY_EVENTS.forEach((evt) => {
+    document.removeEventListener(evt, onFirstInteraction, true);
+    window.removeEventListener(evt, onFirstInteraction, true);
+  });
+}
+
+function onFirstInteraction() {
+  if (userStopped || !audio.paused) {
+    removeAutoplayListeners();
+    return;
+  }
+  audio.play().then(() => {
+    setPlayingUI(true);
+    removeAutoplayListeners();
+  }).catch(() => {});
+}
+
 function tryAutoplay() {
   if (userStopped || !audio.paused) return;
   audio.play().then(() => {
     setPlayingUI(true);
-  }).catch(() => {});
+    removeAutoplayListeners();
+  }).catch(() => {
+    // Autoplay blocked by browser policy; wait silently for first user interaction
+  });
 }
+
+AUTOPLAY_EVENTS.forEach((evt) => {
+  document.addEventListener(evt, onFirstInteraction, { capture: true, passive: true });
+  if (evt === "scroll") {
+    window.addEventListener(evt, onFirstInteraction, { capture: true, passive: true });
+  }
+});
 
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", tryAutoplay);
@@ -136,12 +166,6 @@ if (document.readyState === "loading") {
 window.addEventListener("load", () => {
   tryAutoplay();
   setTimeout(tryAutoplay, 600);
-});
-
-["pointerdown", "keydown", "touchstart", "wheel"].forEach((evt) => {
-  document.addEventListener(evt, () => {
-    if (!userStopped && audio.paused) tryAutoplay();
-  }, { once: true, passive: true });
 });
 
 ampMin.addEventListener("click", () => {
