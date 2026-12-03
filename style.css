@@ -200,7 +200,7 @@ a:hover { color: var(--ow-link-hover); text-decoration: underline; }
 
 @media (max-width: 880px) {
   .layout-2col-right { grid-template-columns: 1fr; }
-  .sidebar { position: static; }
+  .sidebar { position: static; order: -1; }
 }
 
 /* Hero / Overview */
