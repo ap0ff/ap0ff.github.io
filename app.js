@@ -131,14 +131,22 @@ function removeAutoplayListeners() {
 }
 
 function onFirstInteraction() {
-  if (userStopped || !audio.paused) {
+  if (userStopped) {
     removeAutoplayListeners();
     return;
   }
-  audio.play().then(() => {
-    setPlayingUI(true);
+  if (audio.muted) {
+    audio.muted = false;
+    ampMute.textContent = "🔊";
+  }
+  if (audio.paused) {
+    audio.play().then(() => {
+      setPlayingUI(true);
+      removeAutoplayListeners();
+    }).catch(() => {});
+  } else {
     removeAutoplayListeners();
-  }).catch(() => {});
+  }
 }
 
 function tryAutoplay() {
@@ -147,7 +155,12 @@ function tryAutoplay() {
     setPlayingUI(true);
     removeAutoplayListeners();
   }).catch(() => {
-    // Autoplay blocked by browser policy; wait silently for first user interaction
+    // Fallback: browsers allow muted autoplay on load; unmute on first interaction
+    audio.muted = true;
+    ampMute.textContent = "🔇";
+    audio.play().then(() => {
+      setPlayingUI(true);
+    }).catch(() => {});
   });
 }
 

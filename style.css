@@ -260,15 +260,15 @@ a:hover { color: var(--ow-link-hover); text-decoration: underline; }
 }
 .emblem-frame {
   border: 2px solid var(--ow-double-border);
-  padding: 6px;
+  padding: 4px;
   background: var(--ow-surface-alt);
   overflow: hidden;
 }
 .skull-video {
   display: block;
-  width: 88px;
-  height: 88px;
-  object-fit: contain;
+  width: 104px;
+  height: 104px;
+  object-fit: cover;
 }
 @keyframes skullFloatSpin {
   0%   { transform: translateY(0) rotateY(0deg) scale(1); }
@@ -512,6 +512,7 @@ a:hover { color: var(--ow-link-hover); text-decoration: underline; }
   flex-shrink: 0;
 }
 .link-badge-img img { display: block; border-radius: 3px; object-fit: contain; }
+.link-badge-round img { border-radius: 50%; object-fit: cover; }
 
 .arrow-anim { display: inline-flex; align-items: center; color: var(--ow-ink-muted); transition: color 0.2s; }
 .arrow-anim .shaft {
@@ -798,4 +799,36 @@ html.light .side-copy { color: #000080; }
   padding: 6px 14px;
   font-family: "IBM Plex Mono", monospace;
   font-size: 12px;
+}
+
+/* Mobile Responsive Improvements */
+@media (max-width: 640px) {
+  body { padding-bottom: 145px; font-size: 14px; }
+  .header-inner { padding: 8px 12px; gap: 8px; }
+  .main-nav { gap: 4px; }
+  .win-btn { padding: 3px 7px; font-size: 11px; }
+  .page-wrap { padding: 10px 12px; }
+  .hero-title { font-size: 1.65rem; }
+  .motto-banner { font-size: 12px; padding: 10px; }
+  .dossier-row { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .dossier-row dd { text-align: left; }
+  .chips-wrap { justify-content: flex-start; }
+  .avatar-img { height: 230px; }
+  .amp-deck {
+    width: calc(100% - 20px);
+    left: 10px;
+    bottom: 10px;
+  }
+  .ow-top-btn {
+    right: 10px;
+    bottom: 138px;
+  }
+}
+
+@media (max-width: 460px) {
+  .float-emblem {
+    float: none;
+    margin: 0 auto 12px;
+    display: table;
+  }
 }
