@@ -260,14 +260,15 @@ a:hover { color: var(--ow-link-hover); text-decoration: underline; }
 }
 .emblem-frame {
   border: 2px solid var(--ow-double-border);
-  padding: 6px 10px;
-  background: var(--ow-surface-alt);
-  perspective: 240px;
+  padding: 4px;
+  background: #0a0a0c;
+  overflow: hidden;
 }
-.skull-anim {
+.skull-video {
   display: block;
-  filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.45));
-  animation: skullFloatSpin 3.2s ease-in-out infinite;
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
 }
 @keyframes skullFloatSpin {
   0%   { transform: translateY(0) rotateY(0deg) scale(1); }
