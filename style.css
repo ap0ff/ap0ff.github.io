@@ -268,7 +268,7 @@ a:hover { color: var(--ow-link-hover); text-decoration: underline; }
   display: block;
   width: 104px;
   height: 104px;
-  object-fit: cover;
+  object-fit: contain;
 }
 @keyframes skullFloatSpin {
   0%   { transform: translateY(0) rotateY(0deg) scale(1); }
