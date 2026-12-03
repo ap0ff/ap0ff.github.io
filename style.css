@@ -552,6 +552,31 @@ a:hover { color: var(--ow-link-hover); text-decoration: underline; }
   object-position: center 20%;
 }
 
+.side-focus-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.side-focus-item, .side-focus-item:visited {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--ow-surface-alt);
+  border: 1px solid var(--ow-rule);
+  color: var(--ow-ink);
+  font-family: "Lora", Georgia, serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.side-focus-item:hover {
+  border-color: var(--ow-gold);
+  color: var(--ow-gold);
+  text-decoration: none;
+}
+.side-focus-item img { image-rendering: pixelated; flex-shrink: 0; }
+
 .sidebar .win-body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
