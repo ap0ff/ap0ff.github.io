@@ -239,16 +239,31 @@ audio.addEventListener("loadedmetadata", () => {
   ampDur.textContent = fmtTime(audio.duration);
 });
 
-audio.addEventListener("timeupdate", () => {
-  ampTime.textContent = fmtTime(audio.currentTime);
-  if (audio.duration) {
-    ampDur.textContent = fmtTime(audio.duration);
-    ampSeek.value = (audio.currentTime / audio.duration) * 100;
-  }
+let isSeeking = false;
+
+ampSeek.addEventListener("pointerdown", () => { isSeeking = true; });
+ampSeek.addEventListener("touchstart", () => { isSeeking = true; }, { passive: true });
+["pointerup", "touchend", "change"].forEach((evt) => {
+  ampSeek.addEventListener(evt, () => {
+    if (audio.duration) {
+      audio.currentTime = (Number(ampSeek.value) / 100) * audio.duration;
+    }
+    isSeeking = false;
+  });
 });
 
 ampSeek.addEventListener("input", () => {
   if (audio.duration) {
-    audio.currentTime = (ampSeek.value / 100) * audio.duration;
+    const target = (Number(ampSeek.value) / 100) * audio.duration;
+    ampTime.textContent = fmtTime(target);
+  }
+});
+
+audio.addEventListener("timeupdate", () => {
+  if (isSeeking) return;
+  ampTime.textContent = fmtTime(audio.currentTime);
+  if (audio.duration) {
+    ampDur.textContent = fmtTime(audio.duration);
+    ampSeek.value = (audio.currentTime / audio.duration) * 100;
   }
 });
