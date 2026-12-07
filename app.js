@@ -240,29 +240,49 @@ audio.addEventListener("loadedmetadata", () => {
 });
 
 let isSeeking = false;
+let seekLockUntil = 0;
+
+function applySeek() {
+  if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+  const target = (Number(ampSeek.value) / 100) * audio.duration;
+  seekLockUntil = Date.now() + 700;
+  try {
+    if (typeof audio.fastSeek === "function") {
+      audio.fastSeek(target);
+    } else {
+      audio.currentTime = target;
+    }
+  } catch {
+    audio.currentTime = target;
+  }
+  ampTime.textContent = fmtTime(target);
+}
 
 ampSeek.addEventListener("pointerdown", () => { isSeeking = true; });
 ampSeek.addEventListener("touchstart", () => { isSeeking = true; }, { passive: true });
 ["pointerup", "touchend", "change"].forEach((evt) => {
   ampSeek.addEventListener(evt, () => {
-    if (audio.duration) {
-      audio.currentTime = (Number(ampSeek.value) / 100) * audio.duration;
-    }
+    applySeek();
     isSeeking = false;
   });
 });
 
 ampSeek.addEventListener("input", () => {
-  if (audio.duration) {
+  if (Number.isFinite(audio.duration) && audio.duration > 0) {
     const target = (Number(ampSeek.value) / 100) * audio.duration;
     ampTime.textContent = fmtTime(target);
   }
 });
 
+audio.addEventListener("seeked", () => {
+  isSeeking = false;
+  seekLockUntil = 0;
+});
+
 audio.addEventListener("timeupdate", () => {
-  if (isSeeking) return;
+  if (isSeeking || Date.now() < seekLockUntil) return;
   ampTime.textContent = fmtTime(audio.currentTime);
-  if (audio.duration) {
+  if (Number.isFinite(audio.duration) && audio.duration > 0) {
     ampDur.textContent = fmtTime(audio.duration);
     ampSeek.value = (audio.currentTime / audio.duration) * 100;
   }

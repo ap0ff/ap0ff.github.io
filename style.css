@@ -832,11 +832,12 @@ html.light .side-copy { color: #000080; }
   font-size: 12px;
 }
 
-/* Mobile Responsive Improvements */
+/* Mobile Responsive Improvements (matching gov.org.ly mobile) */
 @media (max-width: 640px) {
+  html, body { overflow-x: hidden; }
   body { padding-bottom: 145px; font-size: 14px; }
   .header-inner { padding: 8px 12px; gap: 8px; }
-  .main-nav { gap: 4px; }
+  .main-nav { gap: 4px; width: 100%; justify-content: flex-start; }
   .win-btn { padding: 3px 7px; font-size: 11px; }
   .page-wrap { padding: 10px 12px; }
   .hero-title { font-size: 1.65rem; }
@@ -844,7 +845,8 @@ html.light .side-copy { color: #000080; }
   .dossier-row { flex-direction: column; align-items: flex-start; gap: 3px; }
   .dossier-row dd { text-align: left; }
   .chips-wrap { justify-content: flex-start; }
-  .avatar-img { height: 230px; }
+  .avatar-img { height: 240px; }
+  .ow-frame { padding: 8px; }
   .amp-deck {
     width: calc(100% - 20px);
     left: 10px;
@@ -852,7 +854,7 @@ html.light .side-copy { color: #000080; }
   }
   .ow-top-btn {
     right: 10px;
-    bottom: 138px;
+    bottom: 142px;
   }
 }
 
