@@ -94,7 +94,7 @@ window.addEventListener("scroll", () => {
 });
 topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-// Floating Real MP3 Audio Deck (BOZO.AMP style: Autoplay + Continuous Loop + Volume)
+// Floating Real MP3 Audio Deck (BOZO.AMP style: Autoplay + Loop + Volume)
 const ampDeck = document.getElementById("amp-deck");
 const ampBody = document.getElementById("amp-body");
 const ampMin = document.getElementById("amp-min");
@@ -111,14 +111,13 @@ const ampTime = document.getElementById("amp-time");
 const ampDur = document.getElementById("amp-dur");
 const audio = document.getElementById("amp-audio");
 
-audio.loop = false;
+audio.loop = true;
 audio.volume = 0.8;
 let userStopped = false;
 
-audio.addEventListener("ended", () => {
-  setPlayingUI(false);
-  ampBadge.textContent = "ENDED";
-});
+function syncMuteUI() {
+  ampMute.textContent = audio.muted ? "🔇" : "🔊";
+}
 
 function setPlayingUI(isPlaying) {
   ampDeck.dataset.state = isPlaying ? "playing" : "paused";
@@ -142,7 +141,7 @@ function onFirstInteraction() {
   }
   if (audio.muted) {
     audio.muted = false;
-    ampMute.textContent = "🔊";
+    syncMuteUI();
   }
   if (audio.paused) {
     audio.play().then(() => {
@@ -162,7 +161,7 @@ function tryAutoplay() {
   }).catch(() => {
     // Fallback: browsers allow muted autoplay on load; unmute on first interaction
     audio.muted = true;
-    ampMute.textContent = "🔇";
+    syncMuteUI();
     audio.play().then(() => {
       setPlayingUI(true);
     }).catch(() => {});
@@ -224,14 +223,14 @@ ampFwd.addEventListener("click", () => {
 
 ampMute.addEventListener("click", () => {
   audio.muted = !audio.muted;
-  ampMute.textContent = audio.muted ? "🔇" : "🔊";
+  syncMuteUI();
 });
 
 ampVol.addEventListener("input", () => {
   const v = Number(ampVol.value);
   audio.volume = v / 100;
   audio.muted = v === 0;
-  ampMute.textContent = audio.muted ? "🔇" : "🔊";
+  syncMuteUI();
   ampVolPct.textContent = `${v}%`;
 });
 
