@@ -553,7 +553,9 @@ a:hover { color: var(--ow-link-hover); text-decoration: underline; }
 .avatar-img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 270px;
+  object-fit: cover;
+  object-position: center 20%;
 }
 
 .side-focus-list {
