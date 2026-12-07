@@ -260,15 +260,21 @@ a:hover { color: var(--ow-link-hover); text-decoration: underline; }
 }
 .emblem-frame {
   border: 2px solid var(--ow-double-border);
-  padding: 4px;
+  padding: 8px 8px 6px;
   background: var(--ow-surface-alt);
-  overflow: hidden;
+  text-align: center;
 }
-.skull-video {
+.emblem-frame img {
   display: block;
-  width: 104px;
-  height: 104px;
+  width: 140px;
+  height: 140px;
   object-fit: contain;
+}
+.emblem-frame figcaption {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  color: var(--ow-ink-muted);
+  margin-top: 4px;
 }
 @keyframes skullFloatSpin {
   0%   { transform: translateY(0) rotateY(0deg) scale(1); }

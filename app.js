@@ -111,9 +111,14 @@ const ampTime = document.getElementById("amp-time");
 const ampDur = document.getElementById("amp-dur");
 const audio = document.getElementById("amp-audio");
 
-audio.loop = true;
+audio.loop = false;
 audio.volume = 0.8;
 let userStopped = false;
+
+audio.addEventListener("ended", () => {
+  setPlayingUI(false);
+  ampBadge.textContent = "ENDED";
+});
 
 function setPlayingUI(isPlaying) {
   ampDeck.dataset.state = isPlaying ? "playing" : "paused";
